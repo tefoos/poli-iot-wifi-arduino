@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "Andrés Diaz",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "left": 0, "top": 15, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "left": 220, "top": -90, "attrs": { "temperature": "5" } },
+    { "type": "wokwi-led", "id": "led", "left": 220, "top": 80, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "res", "left": 140, "top": 100, "attrs": { "value": "330" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:SDA", "esp:27", "orange", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "esp:25", "res:1", "blue", [] ],
+    [ "res:2", "led:A", "green", [] ],
+    [ "led:C", "esp:GND.1", "black", [] ]
+  ]
+}
